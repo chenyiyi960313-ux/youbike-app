@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffb300">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>單車快找</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>單車快找</h1>
+  <div class="mode" role="group" aria-label="顯示模式">
+    <button id="modeRent" class="on" aria-pressed="true">借車</button>
+    <button id="modeReturn" aria-pressed="false">還車</button>
+  </div>
+  <button id="btnSettings" class="icon" aria-label="設定">⚙</button>
+</header>
+
+<div id="banner" hidden></div>
+<div id="map"></div>
+
+<div class="fabs">
+  <button id="btnLocate" class="fab" aria-label="回到我的位置">◎</button>
+  <button id="btnRefresh" class="fab" aria-label="重新整理">↻</button>
+</div>
+
+<section id="sheet">
+  <button id="sheetHandle" aria-expanded="true">
+    <span id="sheetTitle">附近站點</span><span id="updated"></span>
+  </button>
+  <ul id="list"></ul>
+</section>
+
+<dialog id="settings">
+  <form method="dialog" id="settingsForm">
+    <h2>TDX API 金鑰</h2>
+    <p>到 TDX 會員中心的「API 金鑰」頁面複製下面兩個值。它們只會存在這支手機的瀏覽器裡，不會傳到別的地方（只用來向 TDX 取得資料）。</p>
+    <label>Client Id<input id="cid" autocomplete="off" spellcheck="false"></label>
+    <label>Client Secret<input id="csecret" type="password" autocomplete="off" spellcheck="false"></label>
+    <p id="settingsMsg" class="msg"></p>
+    <div class="row">
+      <button type="button" id="btnClear" class="ghost">清除金鑰</button>
+      <button type="submit" value="cancel" class="ghost">取消</button>
+      <button type="button" id="btnSave">儲存</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="demo-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
