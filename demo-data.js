@@ -40,3 +40,49 @@ window.makeDemoData = function () {
   }
   return { stations, availability };
 };
+
+// 公車示範資料：在指定位置附近產生假的站牌、路線和到站時間（格式與 TDX 相同）。
+window.makeDemoBus = function (lat, lon) {
+  const routes = ['示範1', '示範12', '示範33', '示範207', '示範262', '示範307', '示範綠1', '示範藍5'];
+  const bearings = ['E', 'W', 'S', 'N'];
+  // 以 0.004 度為格子，讓同一區域每次產生的站牌都一樣
+  const gx = Math.round(lat / 0.004), gy = Math.round(lon / 0.004);
+  const stations = [];
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+    let seed = Math.abs((gx + dx) * 92821 + (gy + dy) * 68917) % 2147483646 + 1;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const id = `${gx + dx}_${gy + dy}`;
+    const n = 2 + Math.floor(rand() * 3);
+    const stops = [];
+    for (let i = 0; i < n; i++) {
+      const r = routes[Math.floor(rand() * routes.length)];
+      if (!stops.some((s) => s.RouteName.Zh_tw === r)) stops.push({ RouteUID: 'DEMO' + r, RouteName: { Zh_tw: r } });
+    }
+    stations.push({
+      StationUID: 'DEMO' + id, StationID: id,
+      StationName: { Zh_tw: `示範站牌 ${Math.abs(gx + dx) % 100}-${Math.abs(gy + dy) % 100}` },
+      StationPosition: { PositionLat: (gx + dx) * 0.004 + rand() * 0.003, PositionLon: (gy + dy) * 0.004 + rand() * 0.003 },
+      Bearing: bearings[Math.floor(rand() * 4)],
+      Stops: stops,
+    });
+  }
+  return stations;
+};
+
+window.makeDemoEta = function (station) {
+  const out = [];
+  for (const s of station.Stops) {
+    for (const dir of [0, 1]) {
+      const r = Math.random();
+      out.push({
+        RouteUID: s.RouteUID, RouteName: s.RouteName, Direction: dir,
+        StopStatus: r < 0.1 ? 1 : r < 0.13 ? 3 : 0,
+        EstimateTime: r < 0.13 ? undefined : Math.floor(Math.random() * 1500),
+        NextBusTime: r < 0.1 ? new Date(Date.now() + 40 * 60000).toISOString() : undefined,
+      });
+    }
+  }
+  return out;
+};
+
+window.DEMO_ROUTES = { DEP: '示範起點', DEST: '示範終點' };

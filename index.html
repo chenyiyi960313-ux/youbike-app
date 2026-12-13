@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffb300">
+<meta name="theme-color" content="#c9d1c6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>單車快找</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
@@ -12,9 +12,9 @@
 <body>
 <header>
   <h1>單車快找</h1>
-  <div class="mode" role="group" aria-label="顯示模式">
-    <button id="modeRent" class="on" aria-pressed="true">借車</button>
-    <button id="modeReturn" aria-pressed="false">還車</button>
+  <div class="seg" role="group" aria-label="交通工具">
+    <button id="tabBike" class="on" aria-pressed="true">單車</button>
+    <button id="tabBus" aria-pressed="false">公車</button>
   </div>
   <button id="btnSettings" class="icon" aria-label="設定">⚙</button>
 </header>
@@ -28,16 +28,23 @@
 </div>
 
 <section id="sheet">
-  <button id="sheetHandle" aria-expanded="true">
-    <span id="sheetTitle">附近站點</span><span id="updated"></span>
-  </button>
+  <div class="sheet-head">
+    <button id="back" aria-label="返回站牌列表" hidden>‹</button>
+    <button id="sheetHandle" aria-expanded="true">
+      <span id="sheetTitle">附近站點</span><span id="updated"></span>
+    </button>
+    <div class="seg" id="bikeMode" role="group" aria-label="借車或還車">
+      <button id="modeRent" class="on" aria-pressed="true">借車</button>
+      <button id="modeReturn" aria-pressed="false">還車</button>
+    </div>
+  </div>
   <ul id="list"></ul>
 </section>
 
 <dialog id="settings">
   <form method="dialog" id="settingsForm">
     <h2>TDX API 金鑰</h2>
-    <p>到 TDX 會員中心的「API 金鑰」頁面複製下面兩個值。它們只會存在這支手機的瀏覽器裡，不會傳到別的地方（只用來向 TDX 取得資料）。</p>
+    <p>到 TDX 會員中心的「API 金鑰」頁面複製下面兩個值。它們只會存在這支手機的瀏覽器裡，只用來向 TDX 取得資料。</p>
     <label>Client Id<input id="cid" autocomplete="off" spellcheck="false"></label>
     <label>Client Secret<input id="csecret" type="password" autocomplete="off" spellcheck="false"></label>
     <p id="settingsMsg" class="msg"></p>

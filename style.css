@@ -1,17 +1,28 @@
+/* 莫蘭迪色系：低飽和、帶一點灰的柔和色 */
 :root {
   color-scheme: light dark;
-  --accent: #ffb300;
-  --bg: light-dark(#ffffff, #16181c);
-  --panel: light-dark(#ffffff, #202329);
-  --ink: light-dark(#1b1b1f, #f2f2f4);
-  --muted: light-dark(#666a73, #a3a7b0);
-  --line: light-dark(#e4e5e8, #33363d);
-  --good: #1e9e5a;
-  --low: #f08c00;
-  --none: #d63a3a;
-  --off: #8a8f98;
+  --bg: light-dark(#f4f1ec, #262523);
+  --panel: light-dark(#fbf9f6, #2f2d2b);
+  --ink: light-dark(#4a4643, #e8e3dc);
+  --muted: light-dark(#8b8580, #a8a19a);
+  --line: light-dark(#e6e0d8, #403d3a);
+  --head: light-dark(#c9d1c6, #3d4740);      /* 鼠尾草綠 */
+  --head-ink: light-dark(#3f4a42, #e3e8e2);
+  --chip: light-dark(#e3e8e1, #48534b);
+  --btn: light-dark(#9fb0a2, #7f9384);
+  --btn-ink: #2f3a33;
+
+  /* 狀態色：淡底＋深字 */
+  --good-bg: light-dark(#dfe8df, #3d4b41); --good: light-dark(#52705c, #b9d0bf);
+  --low-bg:  light-dark(#f0e5d2, #4d4434); --low:  light-dark(#8a6a3c, #e3cfa8);
+  --none-bg: light-dark(#efdcda, #523d3b); --none: light-dark(#94534f, #e8bdb8);
+  --off-bg:  light-dark(#e7e4df, #3f3d3a); --off:  light-dark(#7c7873, #b5b0aa);
+  --bus-bg:  light-dark(#dde3ea, #39424c); --bus:  light-dark(#5a6f86, #bccbdb);
 }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
 body {
   display: flex; flex-direction: column;
@@ -19,90 +30,115 @@ body {
   font: 16px/1.5 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
 button { font: inherit; color: inherit; cursor: pointer; }
-button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--btn); outline-offset: 2px; }
 
 header {
   display: flex; align-items: center; gap: 10px;
   padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
-  background: var(--accent); color: #1b1b1f;
+  background: var(--head); color: var(--head-ink);
 }
-header h1 { font-size: 20px; margin: 0; flex: 1; letter-spacing: .02em; }
-.mode { display: flex; background: rgba(0,0,0,.12); border-radius: 999px; padding: 3px; }
-.mode button { border: 0; background: none; padding: 6px 14px; border-radius: 999px; min-height: 36px; color: #1b1b1f; }
-.mode button.on { background: #fff; font-weight: 700; }
-.icon { border: 0; background: none; font-size: 22px; width: 44px; height: 44px; color: #1b1b1f; }
+header h1 { font-size: 19px; margin: 0; flex: 1; letter-spacing: .04em; font-weight: 700; }
+.seg { display: flex; background: var(--chip); border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: none; padding: 4px 14px; border-radius: 999px; min-height: 36px; color: var(--head-ink); }
+.seg button.on { background: var(--panel); color: var(--ink); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.icon { border: 0; background: none; font-size: 22px; width: 44px; height: 44px; color: var(--head-ink); }
 
-#banner { padding: 8px 12px; font-size: 14px; background: light-dark(#fff4d6, #3a3016); }
+#banner { padding: 8px 12px; font-size: 14px; background: var(--low-bg); color: var(--ink); }
 #banner button { border: 0; background: none; text-decoration: underline; padding: 0; }
 
-#map { flex: 1; min-height: 200px; }
+#map { flex: 1; min-height: 200px; background: var(--bg); }
+.leaflet-container { font: inherit; }
 
-.fabs { position: fixed; right: 12px; bottom: calc(38vh + 12px); display: flex; flex-direction: column; gap: 10px; z-index: 500; }
+.fabs { position: fixed; right: 12px; bottom: calc(40vh + 12px); display: flex; flex-direction: column; gap: 10px; z-index: 500; }
 body.collapsed .fabs { bottom: calc(64px + env(safe-area-inset-bottom)); }
 .fab {
   width: 48px; height: 48px; border-radius: 50%; border: 0; font-size: 22px;
-  background: var(--panel); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  background: var(--panel); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.15);
 }
 .fab.spin { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .fab.spin { animation: none; opacity: .5; } }
 
 #sheet {
-  height: 38vh; display: flex; flex-direction: column;
+  height: 40vh; display: flex; flex-direction: column;
   background: var(--panel); border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
 }
 body.collapsed #sheet { height: auto; }
 body.collapsed #list { display: none; }
+.sheet-head { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 4px; }
 #sheetHandle {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-  border: 0; background: none; padding: 12px 16px; text-align: left; min-height: 48px;
+  flex: 1; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  border: 0; background: none; padding: 6px 8px 6px 12px; text-align: left; min-height: 44px;
 }
+#back { border: 0; background: none; font-size: 26px; width: 40px; height: 44px; margin-right: -8px; color: var(--ink); }
 #sheetTitle { font-weight: 700; font-size: 17px; }
 #updated { color: var(--muted); font-size: 13px; }
+.sheet-head .seg { background: var(--bg); }
+.sheet-head .seg button { color: var(--ink); min-height: 34px; padding: 4px 12px; }
 #list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
 #list li { border-top: 1px solid var(--line); }
-#list button {
-  display: grid; grid-template-columns: 56px minmax(0,1fr) auto; gap: 12px; align-items: center;
+#list li > button {
+  display: grid; grid-template-columns: 52px minmax(0,1fr) auto; gap: 12px; align-items: center;
   width: 100%; border: 0; background: none; padding: 10px 16px; text-align: left;
 }
-#list .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#list .sub { color: var(--muted); font-size: 13px; }
+#list .name { font-weight: 600; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#list .sub { color: var(--muted); font-size: 13px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #list .dist { color: var(--muted); font-size: 14px; }
 .empty { padding: 16px; color: var(--muted); }
 
 .badge {
-  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px;
-  color: #fff; font-weight: 800; font-size: 20px; line-height: 1;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
+  font-weight: 800; font-size: 20px; line-height: 1;
 }
 .badge small { font-size: 10px; font-weight: 600; }
-.good { background: var(--good); } .low { background: var(--low); } .none { background: var(--none); } .off { background: var(--off); }
+.good { background: var(--good-bg); color: var(--good); }
+.low  { background: var(--low-bg);  color: var(--low); }
+.none { background: var(--none-bg); color: var(--none); }
+.off  { background: var(--off-bg);  color: var(--off); }
+.bus  { background: var(--bus-bg);  color: var(--bus); }
+.badge.bus { font-size: 15px; }
 
-/* map markers */
+/* 公車到站列表 */
+.eta-row {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center;
+  padding: 10px 16px;
+}
+.eta-row .route { font-weight: 700; font-size: 17px; }
+.eta-row .dir { color: var(--muted); font-size: 13px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eta {
+  min-width: 76px; text-align: center; padding: 6px 10px; border-radius: 10px;
+  font-weight: 700; font-size: 15px;
+}
+
+/* 地圖標記 */
 .pin { background: none; border: 0; }
 .pin span {
   display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-  color: #fff; font: 700 13px/1 system-ui, sans-serif; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4);
+  font: 700 13px/1 system-ui, sans-serif; border: 2px solid currentColor; box-shadow: 0 1px 3px rgba(0,0,0,.15);
 }
-.me span { display: block; width: 18px; height: 18px; border-radius: 50%; background: #1a73e8; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(26,115,232,.25); }
+.pin.stop span { border-radius: 8px; width: 26px; height: 26px; font-size: 12px; }
+.pin.sel span { transform: scale(1.25); box-shadow: 0 0 0 4px rgba(90,111,134,.3); }
+.me span { display: block; width: 18px; height: 18px; border-radius: 50%; background: #7d93a8; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(125,147,168,.3); }
 
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--ink); }
 .pop h3 { margin: 0 0 4px; font-size: 16px; }
 .pop .nums { display: flex; gap: 14px; margin: 6px 0; }
 .pop .nums b { display: block; font-size: 22px; }
-.pop .meta { color: #666; font-size: 12px; }
-.pop a { display: inline-block; margin-top: 6px; }
+.pop .meta { color: var(--muted); font-size: 12px; }
+.pop a { display: inline-block; margin-top: 6px; color: var(--bus); }
 
-dialog { border: 0; border-radius: 16px; padding: 20px; width: min(92vw, 440px); background: var(--panel); color: var(--ink); }
-dialog::backdrop { background: rgba(0,0,0,.45); }
+dialog { border: 0; border-radius: 18px; padding: 20px; width: min(92vw, 440px); background: var(--panel); color: var(--ink); }
+dialog::backdrop { background: rgba(60,55,50,.4); }
 dialog h2 { margin: 0 0 8px; font-size: 20px; }
 dialog p { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
 dialog label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
 dialog input {
   display: block; width: 100%; margin-top: 4px; padding: 10px; font-size: 16px;
-  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink);
 }
 dialog .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-dialog .row button { min-height: 44px; padding: 0 16px; border-radius: 8px; border: 0; background: var(--accent); color: #1b1b1f; font-weight: 700; }
+dialog .row button { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--btn); color: var(--btn-ink); font-weight: 700; }
 dialog .row .ghost { background: none; color: var(--ink); font-weight: 400; border: 1px solid var(--line); }
 dialog .row #btnClear { margin-right: auto; }
 .msg { min-height: 1.5em; }
